@@ -1,32 +1,33 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, useEffect, useMemo } from 'react'
 import { useScrollProgress, useActiveSection } from '../hooks/useCustomHooks'
 import { navLinks, personalInfo } from '../data/portfolioData'
 import { HiMenuAlt3, HiX } from 'react-icons/hi'
 
 export default function Navbar() {
   const progress = useScrollProgress()
-  const { activeSection, setOverride } = useActiveSection(navLinks.map((l) => l.id))
+  const sectionIds = useMemo(() => navLinks.map((l) => l.id), [])
+  const { activeSection, setOverride } = useActiveSection(sectionIds)
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setIsScrolled(window.scrollY > 24)
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-      window.dispatchEvent(new Event('pauseAutoScroll'))
-    } else {
-      document.body.style.overflow = ''
-      window.dispatchEvent(new Event('resumeAutoScroll'))
+    if (!mobileMenuOpen) return
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
     }
-    return () => { document.body.style.overflow = '' }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [mobileMenuOpen])
 
   const scrollToSection = (id) => {
@@ -40,149 +41,92 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ─── Scroll Progress Bar ─── */}
       <div
         className="scroll-progress-bar"
-        style={{ width: `${progress * 100}%` }}
+        style={{ width: `${progress}%` }}
         aria-hidden="true"
       />
 
-      {/* ─── Navbar ─── */}
-      <motion.nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled ? 'glass-strong py-3 shadow-lg shadow-black/5' : 'py-5 bg-transparent'
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-150 ${
+          isScrolled ? 'nav-surface py-3' : 'py-4 bg-bg-primary/70 backdrop-blur-sm border-b border-transparent'
         }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Logo */}
-          <motion.button
-            onClick={() => scrollToSection('hero')}
-            className="flex items-center gap-1 group relative overflow-hidden"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Go to top"
-          >
-            <span
-              className="text-2xl font-bold tracking-tighter text-text-primary relative"
-              style={{ fontFamily: 'Clash Display, sans-serif' }}
-            >
-              John<span className="text-blue-primary">.</span>
-              {/* Logo shimmer on hover */}
-              <span
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: 'linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.15) 50%, transparent 100%)',
-                  backgroundSize: '200%',
-                  animation: 'shimmer-sweep 1s ease',
-                }}
-              />
-            </span>
-          </motion.button>
-
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.filter((l) => l.id !== 'hero').map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                className="relative px-4 py-2 text-sm font-medium transition-colors rounded-lg group"
-                style={{
-                  color: activeSection === link.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-                }}
-                aria-label={`Navigate to ${link.label}`}
-              >
-                <span className="relative z-10 draw-underline">{link.label}</span>
-                {activeSection === link.id && (
-                  <motion.div
-                    layoutId="activeNav"
-                    className="absolute inset-0 rounded-lg"
-                    style={{ background: 'var(--selection-bg)' }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-                {activeSection === link.id && (
-                  <motion.div
-                    layoutId="activeIndicator"
-                    className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-[2px] rounded-full"
-                    style={{ background: 'linear-gradient(90deg, #2563eb, #60a5fa)' }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            {/* Mobile Menu Button */}
-            <motion.button
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl glass"
-              onClick={() => setMobileMenuOpen(true)}
-              whileTap={{ scale: 0.9 }}
-              aria-label="Open menu"
-            >
-              <HiMenuAlt3 className="w-5 h-5" />
-            </motion.button>
-          </div>
-        </div>
-      </motion.nav>
-
-      {/* ─── Mobile Menu Overlay ─── */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            <motion.div
-              className="fixed inset-0 bg-black/60 z-[60] backdrop-blur-sm"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-            />
-            <motion.div
-              className="fixed top-0 right-0 bottom-0 w-[280px] z-[70] glass-strong flex flex-col"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            >
-              <div className="flex justify-end p-5">
-                <motion.button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-10 h-10 flex items-center justify-center rounded-xl glass"
-                  whileTap={{ scale: 0.9 }}
-                  aria-label="Close menu"
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-end md:justify-center">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.id)}
+                  className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-150 ${
+                    isActive
+                      ? 'text-text-primary bg-blue-primary/15'
+                      : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary/70'
+                  }`}
+                  aria-current={isActive ? 'location' : undefined}
                 >
-                  <HiX className="w-5 h-5" />
-                </motion.button>
-              </div>
-              <nav className="flex flex-col gap-1 px-5">
-                {navLinks.map((link, i) => (
-                  <motion.button
+                  {link.label}
+                </button>
+              )
+            })}
+          </nav>
+
+          <button
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-glass-border bg-bg-secondary text-text-primary hover:border-blue-primary/50 transition-colors duration-150"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <HiMenuAlt3 className="w-5 h-5" />
+          </button>
+        </div>
+      </header>
+
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div
+            className="fixed inset-0 bg-black/60"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="fixed top-0 right-0 bottom-0 w-72 bg-bg-primary border-l border-glass-border flex flex-col z-10">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-glass-border">
+              <span className="text-sm font-semibold text-text-primary">Navigation</span>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 flex items-center justify-center rounded-lg border border-glass-border bg-bg-secondary text-text-secondary hover:text-text-primary transition-colors duration-150"
+                aria-label="Close navigation menu"
+              >
+                <HiX className="w-5 h-5" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-1 p-4" aria-label="Mobile navigation">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id
+                return (
+                  <button
                     key={link.id}
                     onClick={() => scrollToSection(link.id)}
-                    className="text-left px-4 py-3 rounded-xl text-base font-medium transition-all"
-                    style={{
-                      color: activeSection === link.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-                      background: activeSection === link.id ? 'var(--selection-bg)' : 'transparent',
-                    }}
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05 }}
-                    aria-label={`Navigate to ${link.label}`}
+                    className={`text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                      isActive
+                        ? 'text-text-primary bg-blue-primary/15 border border-blue-primary/30'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-bg-secondary'
+                    }`}
                   >
                     {link.label}
-                  </motion.button>
-                ))}
-              </nav>
-              <div className="mt-auto p-5 border-t border-glass-border">
-                <p className="text-xs text-text-secondary text-center">© {new Date().getFullYear()} {personalInfo.name}</p>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                  </button>
+                )
+              })}
+            </nav>
+            <div className="mt-auto p-4 border-t border-glass-border">
+              <p className="text-xs text-text-secondary">
+                &copy; {new Date().getFullYear()} {personalInfo.name}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }
