@@ -8,6 +8,7 @@ const Projects = lazy(() => import('./components/Projects'))
 const Education = lazy(() => import('./components/Education'))
 const Achievements = lazy(() => import('./components/Achievements'))
 const Seminars = lazy(() => import('./components/Seminars'))
+const WorkWithMe = lazy(() => import('./components/WorkWithMe'))
 const Contact = lazy(() => import('./components/Contact'))
 const Footer = lazy(() => import('./components/Footer'))
 
@@ -42,6 +43,9 @@ export default function App() {
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Seminars />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <WorkWithMe />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Contact />

@@ -1,22 +1,21 @@
 // Portfolio Data - John Vincent Joaquin
 import {
-  SiJavascript, SiPhp, SiHtml5, SiCss,
-  SiReact, SiNextdotjs, SiExpress, SiLaravel, SiTailwindcss,
-  SiGit, SiGithub, SiVercel, SiDocker, SiTypescript, SiSupabase
+  SiPhp, SiReact, SiNextdotjs, SiTailwindcss,
+  SiGithub, SiVercel, SiTypescript, SiSupabase,
+  SiNodedotjs, SiPostgresql, SiPrisma, SiDocker
 } from 'react-icons/si';
 import innovate from '../assets/innovate-opt.jpg';
 import intern from '../assets/intern-opt.jpg';
 import top10 from '../assets/top10-opt.jpg';
 import prog from '../assets/prog-opt.jpg';
 import kip from '../assets/kip.png';
-import ecash from '../assets/ecash.png';
 import lms from '../assets/lms-opt.jpg';
 import deans from '../assets/deans.jpg';
 
 export const personalInfo = {
   name: 'John Vincent Joaquin',
   initials: 'JVJ',
-  title: 'Full-Stack & Systems Developer',
+  title: 'Full Stack & Systems Developer',
   email: 'johnnvincentjoaquin34@gmail.com',
   location: 'La Union, Philippines',
   resumeUrl: '/ATS resume with pic -JV.pdf',
@@ -27,11 +26,19 @@ export const personalInfo = {
   },
 };
 
-export const roles = [
-  'Full-Stack Developer',
-  'Systems Developer',
-  'Web Application Builder',
-  'Problem Solver',
+export const marqueeTech = [
+  { name: 'Next.js', icon: SiNextdotjs, color: '#FFFFFF' },
+  { name: 'React', icon: SiReact, color: '#61DAFB' },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8' },
+  { name: 'PHP', icon: SiPhp, color: '#777BB4' },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+  { name: 'Supabase', icon: SiSupabase, color: '#3ECF8E' },
+  { name: 'Prisma', icon: SiPrisma, color: '#5A67D8' },
+  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
+  { name: 'Vercel', icon: SiVercel, color: '#FFFFFF' },
+  { name: 'GitHub', icon: SiGithub, color: '#FFFFFF' },
 ];
 
 export const stats = [
@@ -40,36 +47,21 @@ export const stats = [
   { label: 'Academic & Tech Honors', value: '5' },
 ];
 
-export const skillCategories = [
+export const coreCapabilities = [
   {
-    title: 'Languages',
-    skills: [
-      { name: 'JavaScript', icon: SiJavascript },
-      { name: 'TypeScript', icon: SiTypescript },
-      { name: 'PHP', icon: SiPhp },
-      { name: 'HTML / CSS', icon: SiHtml5 },
-      { name: 'CSS3', icon: SiCss },
-    ],
+    title: 'Institutional & Gov Systems',
+    description:
+      'Automating workflows, record management, and disbursement pipelines for public agencies.',
   },
   {
-    title: 'Frameworks & UI',
-    skills: [
-      { name: 'React', icon: SiReact },
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'Express', icon: SiExpress },
-      { name: 'Laravel', icon: SiLaravel },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-    ],
+    title: 'Full Stack Applications',
+    description:
+      'Building secure, scalable web systems with robust database architecture and user management.',
   },
   {
-    title: 'Tools & Cloud',
-    skills: [
-      { name: 'Git', icon: SiGit },
-      { name: 'GitHub', icon: SiGithub },
-      { name: 'Vercel', icon: SiVercel },
-      { name: 'Docker', icon: SiDocker },
-      { name: 'Supabase', icon: SiSupabase },
-    ],
+    title: 'Hardware & IoT Integration',
+    description:
+      'Bridging software and local hardware operations, from Arduino systems to network utilities.',
   },
 ];
 
@@ -78,61 +70,41 @@ export const experiences = [
     id: 'dost-ojt',
     role: 'System Developer Intern',
     organization: 'DOST Region 1',
-    period: 'OJT Internship',
     type: 'Government Agency',
-    summary:
-      'Co-developed two production web systems supporting regional record management and financial disbursement operations.',
-    highlights: [
-      'Built the KIP Record Management System to digitize regional document tracking and administrative workflows.',
-      'Built the centralized eCash Disbursement System for department cashiers to automate fund tracking, receipt generation, and financial reporting.',
-      'Awarded Excellence Awardee — IT Internship for direct technical contributions to agency operations.',
-    ],
-    links: [
-      { label: 'KIP System', url: 'https://kip.dost1.ph/' },
-      { label: 'eCash System', url: 'https://ecash.dost1.ph/' },
-    ],
+    period: 'Dec 2025 to Mar 2026',
+    badge: 'OJT Internship',
+    description:
+      'Collaborated with agency staff to digitize regional operations. Contributed to production record tracking and financial disbursement workflows used by regional offices and cashiers. Awarded Excellence Awardee in IT Internship.',
   },
   {
     id: 'pclu-lms',
-    role: 'Full-Stack Developer',
+    role: 'Full Stack Developer',
     organization: 'Polytechnic College of La Union',
-    period: 'Campus Deployment',
     type: 'Academic Institution',
-    summary:
-      'Co-developed and deployed an on-premise Library Management System serving daily campus library operations.',
-    highlights: [
-      'Engineered modules for automated book circulation tracking, real-time student attendance monitoring, and operational analytics.',
-      'Configured and deployed the application on a local campus LAN server for reliable, high-availability staff access.',
-    ],
-    links: [],
+    period: '2025 to 2026',
+    badge: 'Campus Deployment',
+    description:
+      'Engineered and deployed a local Library Management System on campus LAN servers. Built modules for automated book circulation, student attendance monitoring, and staff operational analytics.',
   },
   {
     id: 'pclu-capstone',
     role: 'Hardware & Software Project Lead',
-    organization: 'Eye Cane Walk (Capstone)',
+    organization: 'Eye Cane Walk',
+    type: 'Assistive IoT Capstone',
     period: '2026',
-    type: 'Embedded + Systems',
-    summary:
-      'Led end-to-end development of an Arduino-powered assistive smart cane designed for individuals with visual impairments.',
-    highlights: [
-      'Integrated sensor-driven obstacle detection with practical hardware prototyping and team coordination.',
-      'Recognized as Most Innovative Capstone Project by the College of Information Technology at PCLU.',
-    ],
-    links: [],
+    badge: 'Capstone Lead',
+    description:
+      'Led research, team coordination, and development of an Arduino powered smart cane for individuals with visual impairments. Recognized as Most Innovative Capstone Project by the College of IT at PCLU.',
   },
   {
     id: 'independent-systems',
     role: 'Independent Web Systems Developer',
-    organization: 'Healthcare, Campus & Operations Apps',
-    period: 'Deployed Portfolio',
-    type: 'Web & PWA Systems',
-    summary:
-      'Designed and deployed eight domain-specific web systems and PWAs focused on record management, scheduling, and institutional workflows.',
-    highlights: [
-      'Delivered healthcare coordination and scheduling portals (CareLink, RHU Online Appointment) and QR attendance tools (QR-Vents).',
-      'Built institutional record and resource portals (Accreditation RMS, EduShare, Alumni Career Tracking), maintenance tracking (FixTrack), and a PWA (Allo).',
-    ],
-    links: [],
+    organization: 'Healthcare & Community Operations',
+    type: '',
+    period: 'Ongoing / Freelance',
+    badge: 'Independent Developer',
+    description:
+      'Designed and deployed eight specialized web tools and PWAs for local clinics, rural health units, and campus teams, optimizing attendance, scheduling, and resource coordination.',
   },
 ];
 
@@ -143,11 +115,11 @@ export const projects = [
     category: 'Institutional',
     domain: 'DOST Region 1',
     problem:
-      'Manual administrative document tracking slowed down regional record retrieval and filing across office workflows.',
-    role: 'Co-Developer — designed data structures, record workflows, and user interface.',
+      'Replaces manual filing with fast digital record tracking across regional offices.',
+    role: 'Designed data structures, workflows, and UI.',
     features: [
-      'Digitized record indexing and structured document storage',
-      'Streamlined lookup and administrative status tracking',
+      'Digitized record indexing and storage',
+      'Fast lookup and status tracking',
     ],
     tech: ['Web Application', 'Record Management', 'Government Deployment'],
     image: kip,
@@ -159,16 +131,16 @@ export const projects = [
     id: 'ecash-system',
     title: 'eCash Disbursement System',
     category: 'Institutional',
-    domain: 'DOST Region 1',
+    domain: 'DOST Ilocos Region',
     problem:
-      'Manual cashier logging increased the risk of transaction errors and delayed disbursement reporting.',
-    role: 'Co-Developer — built core database features, receipt generation, and reporting flows.',
+      'Eliminates manual cashier logging errors in regional fund disbursement and reporting.',
+    role: 'Built database features, receipts, and reports.',
     features: [
-      'Centralized fund tracking and digital disbursement logging',
-      'Automated receipt generation and reliable cashier reporting',
+      'Microsoft 365 login and LDDAP generation',
+      'NCA monitoring and audited ledger history',
     ],
     tech: ['Web Application', 'Financial Operations', 'Government Deployment'],
-    image: ecash,
+    image: '/ecash.png',
     liveUrl: 'https://ecash.dost1.ph/',
     github: null,
     featured: true,
@@ -179,13 +151,13 @@ export const projects = [
     category: 'Institutional',
     domain: 'Polytechnic College of La Union',
     problem:
-      'Campus library staff needed an accurate, offline-resilient way to manage book circulation and student attendance.',
-    role: 'Co-Developer — implemented tracking modules and configured local LAN server deployment.',
+      'Gives library staff reliable offline tracking for book circulation and attendance.',
+    role: 'Built tracking modules and local LAN setup.',
     features: [
-      'Automated book borrowing and return tracking',
-      'Real-time student attendance monitoring and usage analytics',
+      'Automated borrowing and return tracking',
+      'Live attendance monitoring and analytics',
     ],
-    tech: ['Full-Stack Web', 'Local LAN Server', 'Campus System'],
+    tech: ['Full Stack Web', 'Local LAN Server', 'Campus System'],
     image: lms,
     liveUrl: null,
     deploymentLabel: 'Campus LAN Deployment',
@@ -196,16 +168,16 @@ export const projects = [
     id: 'care-link',
     title: 'CareLink',
     category: 'Web Systems',
-    domain: 'Healthcare Coordination',
+    domain: 'Municipality of Agoo, La Union',
     problem:
-      'Scattered patient notes and clinic updates make routine care coordination harder for small care teams.',
-    role: 'Developer — built and deployed the centralized web portal.',
+      'Centralizes senior citizen assistance across health, social, and benefit records.',
+    role: 'Built and deployed the municipal portal.',
     features: [
-      'Centralized patient record and care coordination workflows',
-      'Responsive interface accessible across desktop and mobile devices',
+      'OSCA ID and administrator login',
+      'Health, social, and benefits tracking',
     ],
-    tech: ['Web Application', 'Healthcare Workflow', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'Senior Citizen Assistance'],
+    image: '/carelink.png',
     liveUrl: 'https://care-link-self.vercel.app/',
     github: null,
     featured: false,
@@ -214,34 +186,34 @@ export const projects = [
     id: 'rhu-online-appointment',
     title: 'RHU Online Appointment',
     category: 'Web Systems',
-    domain: 'Rural Health Unit',
+    domain: 'Agoo Rural Health Unit',
     problem:
-      'Walk-in queues at Rural Health Units lead to long wait times and uneven daily consultation scheduling.',
-    role: 'Developer — built and deployed the online booking and queue management portal.',
+      'Reduces clinic wait times through online consultation booking and scheduling.',
+    role: 'Built and deployed the patient booking portal.',
     features: [
-      'Online consultation booking and slot scheduling',
-      'Mobile-friendly interface tailored for local health unit patients and staff',
+      'Online booking and slot scheduling',
+      'Mobile interface for patients and staff',
     ],
-    tech: ['Web Application', 'Scheduling System', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'Health Unit Portal'],
+    image: '/rhu.png',
     liveUrl: 'https://online-appointment-phi.vercel.app/',
     github: null,
     featured: false,
   },
   {
     id: 'qr-vents',
-    title: 'QR-Vents',
+    title: 'QRVents',
     category: 'Web Systems',
-    domain: 'Event & Attendance',
+    domain: 'Polytechnic College of La Union',
     problem:
-      'Paper sign-in sheets create bottlenecks at campus and institutional event entrances.',
-    role: 'Developer — created the QR check-in and event attendance tracking system.',
+      'Speeds up campus event entry by replacing paper attendance sheets with QR codes.',
+    role: 'Built the QR attendance and routing portal.',
     features: [
-      'QR-based participant pass verification and fast check-in',
-      'Real-time event attendance logging',
+      'Fast QR pass entry verification',
+      'Automatic dashboard routing and live logs',
     ],
-    tech: ['Web Application', 'QR Verification', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'QR Verification'],
+    image: '/qrvent.png',
     liveUrl: 'https://qr-vents.vercel.app/',
     github: null,
     featured: false,
@@ -250,16 +222,16 @@ export const projects = [
     id: 'fixtrack',
     title: 'FixTrack',
     category: 'Web Systems',
-    domain: 'Operations & Maintenance',
+    domain: 'Maintenance Operations',
     problem:
-      'Informal repair reports are easily lost without a clear ticket log and resolution status.',
-    role: 'Developer — built the maintenance request logging and status tracking tool.',
+      'Keeps maintenance requests organized across separate requester, admin, and technician queues.',
+    role: 'Built the maintenance portal and role routing.',
     features: [
-      'Structured repair request submission and ticket queue',
-      'Status progression tracking from report to resolution',
+      'Dedicated portals by user role',
+      'Ticket logging and work order tracking',
     ],
-    tech: ['Web Application', 'Issue Tracking', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'Issue Tracking'],
+    image: '/fixtrack.png',
     liveUrl: 'https://fixtrack-theta.vercel.app/',
     github: null,
     featured: false,
@@ -268,16 +240,16 @@ export const projects = [
     id: 'accreditation-rms',
     title: 'Accreditation Record Management System',
     category: 'Web Systems',
-    domain: 'Institutional Compliance',
+    domain: 'IT Department, PCLU',
     problem:
-      'Academic accreditation requires organizing large volumes of compliance evidence across multiple program areas.',
-    role: 'Developer — built the authenticated document portal and review workflow.',
+      'Organizes accreditation evidence files across academic program areas for faculty review.',
+    role: 'Built the authenticated ARMS document portal.',
     features: [
-      'Area-based accreditation evidence organization',
-      'Protected login routing for authorized reviewers and staff',
+      'Evidence organized by program area',
+      'Protected login for faculty reviewers',
     ],
-    tech: ['Web Application', 'Document Management', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'Document Management'],
+    image: '/arms.png',
     liveUrl: 'https://accreditation-record-management-sys.vercel.app/login?redirectTo=%2F',
     github: null,
     featured: false,
@@ -286,16 +258,16 @@ export const projects = [
     id: 'edu-share',
     title: 'EduShare',
     category: 'Web Systems',
-    domain: 'Academic Resource Sharing',
+    domain: 'College of Information Technology',
     problem:
-      'Students and educators need a dedicated space to organize and retrieve verified study resources.',
-    role: 'Developer — built the authenticated resource sharing platform.',
+      'Unifies class management, student submissions, and study resources in one portal.',
+    role: 'Built the academic resource sharing platform.',
     features: [
-      'Structured upload and organization of academic materials',
-      'Authenticated access control for learners and faculty',
+      'Class, submission, and material management',
+      'Authenticated student and faculty access',
     ],
-    tech: ['Web Application', 'Academic Portal', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'Academic Portal'],
+    image: '/edushare.png',
     liveUrl: 'https://edu-share-delta.vercel.app/login',
     github: null,
     featured: false,
@@ -304,16 +276,16 @@ export const projects = [
     id: 'alumni-career-tracking',
     title: 'Alumni Information & Career Tracking',
     category: 'Web Systems',
-    domain: 'Graduate Tracer System',
+    domain: 'Polytechnic College of La Union',
     problem:
-      'Institutions struggle to keep graduate employment records and career outcomes up to date after graduation.',
-    role: 'Developer — engineered the alumni directory and career tracking portal.',
+      'Keeps graduate profiles, employment records, and employer links current after graduation.',
+    role: 'Built the alumni and employer portal.',
     features: [
-      'Graduate profile management and employment milestone updates',
-      'Authenticated alumni and administrative portal views',
+      'Separate alumni and employer registration',
+      'Graduate profile and career tracking',
     ],
-    tech: ['Web Application', 'Tracer Portal', 'Vercel'],
-    image: null,
+    tech: ['Web Application', 'Tracer Portal'],
+    image: '/allumni.png',
     liveUrl: 'https://alumni-information-career-tracking.vercel.app/login',
     github: null,
     featured: false,
@@ -324,14 +296,15 @@ export const projects = [
     category: 'Web Systems',
     domain: 'Progressive Web App',
     problem:
-      'Mobile users benefit from installable web experiences that open quickly without app-store overhead.',
-    role: 'Developer — built and deployed Allo as an installable Progressive Web App.',
+      'Delivers a fast, installable Progressive Web App experience across mobile and desktop.',
+    role: 'Built and deployed the Allo PWA.',
     features: [
-      'Installable PWA support across mobile and desktop browsers',
-      'Responsive layout optimized for quick, app-like interaction',
+      'Installable across mobile and desktop',
+      'Fast, focused responsive layout',
     ],
-    tech: ['Progressive Web App (PWA)', 'Responsive UI', 'Vercel'],
-    image: null,
+    tech: ['Progressive Web App (PWA)', 'Responsive UI'],
+    image: '/allo_logo_v4.png',
+    imageFit: 'contain',
     liveUrl: 'https://allo-blond.vercel.app/',
     github: null,
     featured: false,
@@ -344,82 +317,138 @@ export const educationData = [
     level: 'Tertiary Education',
     degree: 'Bachelor of Science in Information Technology',
     school: 'Polytechnic College of La Union',
+    shortName: null,
     location: 'La Union, Philippines',
-    period: '2022 – April 2026',
+    completedLabel: 'Completed 2026',
+    period: '2022 to 2026',
     link: 'https://www.facebook.com/PCLUOfficialpage/directory_basic_info',
-    highlights: [
-      "Dean's Lister (consistent 90+ academic average since 2024)",
-      'Best in Programming — IT Department (2026)',
-      'Most Innovative Capstone Project — Eye Cane Walk (2026)',
-      'Excellence Awardee — DOST Region 1 IT Internship (2026)',
+    honors: [
+      {
+        id: 'deans-lister',
+        title: "Dean's Lister",
+        subtitle: 'Consistent 90+ academic average since 2024',
+        iconKey: 'trophy',
+      },
+      {
+        id: 'best-programming',
+        title: 'Best in Programming',
+        subtitle: 'IT Department (2026)',
+        iconKey: 'code',
+      },
+      {
+        id: 'innovative-capstone',
+        title: 'Most Innovative Capstone',
+        subtitle: 'Eye Cane Walk (2026)',
+        iconKey: 'rocket',
+      },
+      {
+        id: 'excellence-awardee',
+        title: 'Excellence Awardee',
+        subtitle: 'DOST Region 1 IT Internship (2026)',
+        iconKey: 'medal',
+      },
     ],
+    tags: ['#Full Stack', '#IoT & Hardware', '#Systems Engineering', '#PHP & React'],
     featured: true,
   },
   {
     id: 'shs',
     level: 'Senior High School',
     degree: 'Humanities and Social Sciences (HUMSS)',
-    school: 'Don Eulogio de Guzman Memorial National High School (DEFEMNHS)',
+    school: 'Don Eufemio F. Eriguel Memorial National High School',
+    shortName: '(DEFEMNHS)',
     location: 'Agoo, La Union',
-    period: '2020 – 2022',
+    period: '2020 to 2022',
     link: null,
     highlights: [
-      'Built strong communication, analytical writing, and research foundations',
-      'Participated in student leadership and socio-civic initiatives',
+      {
+        id: 'comm-research',
+        title: 'Communication & Research',
+        description:
+          'Built strong communication, analytical writing, and research foundations',
+        iconKey: 'pencil',
+      },
+      {
+        id: 'leadership-civic',
+        title: 'Leadership & Civic Action',
+        description: 'Participated in student leadership and civic initiatives',
+        iconKey: 'group',
+      },
     ],
+    tags: ['#HUMSS Strand'],
     featured: false,
   },
 ];
 
 export const achievements = [
   {
+    id: 'deans-lister',
     title: "Dean's Lister",
+    indexLabel: "Dean's Lister · PCLU",
+    category: 'Academic Honors',
     org: 'Polytechnic College of La Union',
-    year: '2024 – 2026',
+    year: '2024 to 2026',
+    badge: 'Grade Average: 90+',
     description:
       'Maintained a 90+ academic average from 2024 through graduation in the Bachelor of Science in Information Technology program.',
     image: deans,
-    label: 'View Honor',
+    label: 'Inspect Certificate',
     featured: true,
   },
   {
+    id: 'best-programming',
     title: 'Best in Programming',
-    org: 'IT Department — PCLU',
+    indexLabel: 'Best in Programming · PCLU',
+    category: 'Academic Honors',
+    org: 'IT Department, PCLU',
     year: '2026',
+    badge: 'Top Student Award',
     description:
-      'Recognized for software development proficiency, clean implementation, and algorithmic problem-solving within the graduating IT cohort.',
+      'Recognized for software development proficiency, clean implementation, and algorithmic problem solving within the graduating IT cohort.',
     image: prog,
-    label: 'View Certificate',
+    label: 'Inspect Certificate',
     featured: true,
   },
   {
-    title: 'Excellence Awardee — IT Internship',
+    id: 'excellence-internship',
+    title: 'Excellence Awardee in IT Internship',
+    indexLabel: 'Excellence Awardee · DOST Region 1',
+    category: 'Recognitions & Competitions',
     org: 'DOST Region 1',
     year: '2026',
+    badge: 'Internship Distinction',
     description:
       'Awarded top intern recognition for delivering production record management and eCash disbursement systems during OJT.',
     image: intern,
-    label: 'View Certificate',
+    label: 'Inspect Certificate',
     featured: true,
   },
   {
+    id: 'innovative-capstone',
     title: 'Most Innovative Capstone Project',
-    org: 'College of Information Technology — PCLU',
+    indexLabel: 'Most Innovative Capstone · Eye Cane Walk',
+    category: 'Academic Honors',
+    org: 'College of Information Technology, PCLU',
     year: '2026',
+    badge: 'Eye Cane Walk Capstone',
     description:
       'Led the Eye Cane Walk Arduino assistive device capstone project, recognized as the most innovative system in the batch.',
     image: innovate,
-    label: 'View Certificate',
+    label: 'Inspect Certificate',
     featured: true,
   },
   {
-    title: 'Top 10 Finalist — Interschool Startup Challenge',
+    id: 'startup-top10',
+    title: 'Top 10 Finalist, Interschool Startup Challenge',
+    indexLabel: 'Top 10 Finalist · Startup Challenge',
+    category: 'Recognitions & Competitions',
     org: 'Representing PCLU',
     year: '2026',
+    badge: 'Regional Startup Finalist',
     description:
-      'Pitched a technology-driven startup concept to industry judges, securing a Top 10 placement among competing colleges.',
+      'Pitched a technology startup concept to industry judges, securing a Top 10 placement among competing colleges.',
     image: top10,
-    label: 'View Certificate',
+    label: 'Inspect Certificate',
     featured: false,
   },
 ];
@@ -427,36 +456,113 @@ export const achievements = [
 export const seminarsData = [
   {
     id: 'seminar-ai',
+    badge: 'Academic Conference',
+    iconKey: 'ai',
     title: 'From Concept to Code: Research and Artificial Intelligence in IT',
-    org: 'IT Academic Conference',
+    org: 'IT Academic Conference · Technical Summit',
     description:
-      'Applied workflows for integrating AI tooling and research methodologies into software engineering.',
+      'Applied workflows for integrating AI tooling and research methodologies into software engineering, bridging generative systems with production development.',
     year: '2025',
+    tags: [
+      '#AI Workflows',
+      '#Software Engineering',
+      '#Research Methodologies',
+      '#Generative Tech',
+    ],
+    spanFull: true,
+    featured: true,
   },
   {
     id: 'seminar-smart',
+    badge: 'Regional Innovation Summit',
+    iconKey: 'globe',
     title: 'Smart and Sustainable Communities Summit',
     org: 'Regional Innovation Summit',
     description:
-      'Theme: "Innovating Together Toward Smart, Sustainable, and Inclusive Communities."',
+      'Theme: "Innovating Together Toward Smart, Sustainable, and Inclusive Communities." Explored IoT municipal integration, connected public infrastructure, and accessible digital governance.',
     year: '2025',
+    tags: [
+      '#Smart Cities',
+      '#IoT & Embedded',
+      '#Sustainable Tech',
+      '#Digital Infrastructure',
+    ],
+    spanFull: false,
+    featured: false,
   },
   {
     id: 'seminar-picspro',
+    badge: 'Cybersecurity Summit',
+    iconKey: 'shield',
     title: 'Cybersecurity Conference and Chapter Installation',
-    org: 'Philippine Institute of Cybersecurity Professionals (PICSPro)',
+    org: 'Philippine Institute of Cybersecurity Professionals (PICSPRO)',
     description:
-      'Focused on practical security threats, defensive practices, and institutional data protection.',
+      'Focused on practical security threats, defensive practices, threat landscape mitigation, and institutional data protection.',
     year: '2024',
+    tags: [
+      '#Information Security',
+      '#PICSPRO',
+      '#Threat Mitigation',
+      '#Data Protection',
+    ],
+    spanFull: false,
+    featured: false,
   },
   {
     id: 'seminar-spectrum',
+    badge: 'Technical Competency Seminar',
+    iconKey: 'cog',
     title: "Spectrum in IT Competencies for Today's Digital Landscape",
-    org: 'Technical Competency Seminar',
+    org: 'Technical Competency Seminar · PCLU',
     description:
-      'Core competencies required across software engineering, systems administration, and modern web tooling.',
+      'Core competencies required across software engineering, systems administration, and modern web tooling in enterprise environments.',
     year: '2024',
+    tags: [
+      '#Tech Competencies',
+      '#Systems Admin',
+      '#Web Tooling',
+      '#Enterprise Engineering',
+    ],
+    spanFull: true,
+    featured: false,
   },
+];
+
+export const workWithMePromises = [
+  {
+    id: 'on-time-handoff',
+    iconKey: 'clock',
+    title: 'Guaranteed On Time Handoff',
+    description:
+      'Strict milestone scheduling, weekly staging previews, and zero ghosting. We deploy when promised.',
+  },
+  {
+    id: 'production-ready',
+    iconKey: 'cog',
+    title: 'Production Ready Systems',
+    description:
+      'No messy prototypes. Proven experience delivering institutional, healthcare, and regional government deployments (DOST Region 1, PCLU).',
+  },
+  {
+    id: 'transparent-collaboration',
+    iconKey: 'handshake',
+    title: 'Direct & Transparent Collaboration',
+    description:
+      'Direct access without middleman agency overhead. Clear requirements, structured scopes, and transparent budget contracts.',
+  },
+  {
+    id: 'best-tech-stack',
+    iconKey: 'rocket',
+    title: 'Best in Class Tech Stack',
+    description:
+      'Fast, scalable Next.js, React, Tailwind CSS, TypeScript, and local or cloud databases built for long term maintainability.',
+  },
+];
+
+export const workProcessSteps = [
+  { step: '01.', title: 'Discovery & Scope' },
+  { step: '02.', title: 'Weekly Milestones & Demos' },
+  { step: '03.', title: 'Handover & Guided Deployment' },
 ];
 
 export const navLinks = [
@@ -467,5 +573,6 @@ export const navLinks = [
   { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Achievements' },
   { id: 'seminars', label: 'Seminars' },
+  { id: 'work-with-me', label: 'Work With Me' },
   { id: 'contact', label: 'Contact' },
 ];

@@ -15,11 +15,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-glass-border bg-bg-primary">
-      <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-xs sm:text-sm text-text-secondary">
-          &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-        </p>
-
+      <div className="max-w-7xl mx-auto px-6 py-8 flex items-center justify-center sm:justify-end gap-4">
         <div className="flex items-center gap-3">
           {socials.map((social) => (
             <a
